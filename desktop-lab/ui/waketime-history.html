@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>知我 · 清醒时光历史</title>
+  <link rel="stylesheet" href="src/ui/waketime.css">
+  <link rel="stylesheet" href="src/ui/waketime-weekly.css">
+  <script src="src/ui/waketime.js" defer></script>
+  <script src="src/ui/waketime-weekly.js" defer></script>
+  <script src="waketime-history.js" defer></script>
+</head>
+<body class="waketime-archive">
+  <main>
+    <header>
+      <p>知我</p>
+      <h1>清醒时光历史</h1>
+    </header>
+    <nav class="week-tabs" aria-label="清醒时光视图">
+      <button id="show-weekly" type="button" aria-controls="waketime-weekly" aria-pressed="true">时间与睡眠周报</button>
+      <button id="show-history" type="button" aria-controls="waketime-history" aria-pressed="false">时间记录</button>
+      <button id="show-plans" type="button" aria-controls="waketime-plans" aria-pressed="false" hidden>方案与回执</button>
+    </nav>
+    <section id="waketime-weekly" aria-label="时间与睡眠周报"></section>
+    <section id="waketime-history" aria-label="清醒时光备份记录" hidden></section>
+    <section id="waketime-plans" aria-label="清醒时光方案" hidden></section>
+  </main>
+</body>
+</html>

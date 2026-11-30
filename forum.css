@@ -1,0 +1,65 @@
+/* Forum-native hierarchy; theme colors inherited from Zhiwo. */
+.forum{max-width:1240px;margin:auto}.forum-banner{display:flex;align-items:center;gap:20px;padding:26px 30px;border:1px solid var(--line2);background:linear-gradient(110deg,rgba(75,142,145,.13),transparent 65%);margin-bottom:14px}.forum-banner h2{font-size:calc(var(--ui-font-scale) * 30px);font-family:var(--font-title);letter-spacing:.2em;color:var(--gold2);margin:0 0 8px}.forum-banner p{margin:0;color:var(--text-secondary)}.forum-seal{border:2px solid var(--gold);color:var(--gold2);font-size:calc(var(--ui-font-scale) * 35px);font-family:var(--font-title);width:64px;height:64px;display:grid;place-items:center;transform:rotate(-4deg)}.forum-self{margin-left:auto;text-align:right;font-size:calc(var(--ui-font-scale) * 12px);color:var(--text-secondary)}.forum-self strong{display:block;font-size:calc(var(--ui-font-scale) * 25px);font-family:var(--font-title);letter-spacing:.12em;color:var(--paper);margin:5px 0}.forum-self small{display:block}.forum-tabs{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 0;border-bottom:2px solid var(--line2)}.forum-tabs .active,.forum-vote.chosen{border-color:var(--jade);color:var(--paper);background:rgba(64,150,135,.16)}.forum-list-tools{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:18px 0;color:var(--text-secondary);font-size:calc(var(--ui-font-scale) * 13px)}.forum-list-tools input{width:min(420px,55%)}.forum-list{border:1px solid var(--line)}.forum-list-head,.forum-thread{display:grid;grid-template-columns:70px minmax(0,1fr) 170px;gap:18px;padding:16px 20px;align-items:start}.forum-list-head{padding-top:10px;padding-bottom:10px;font-size:calc(var(--ui-font-scale) * 12px);color:var(--text-secondary);background:rgba(130,130,130,.08)}.forum-thread{border-top:1px solid var(--line)}.forum-thread:hover{background:rgba(120,160,150,.06)}.forum-replies{display:block;padding:6px 10px;text-align:center;border:1px solid var(--line);color:var(--text-secondary);font-size:calc(var(--ui-font-scale) * 14px)}.forum-thread-title{background:none;border:0;padding:0;cursor:pointer;text-align:left;color:var(--gold2);font-size:calc(var(--ui-font-scale) * 18px);line-height:1.6;font-family:var(--font-body);overflow-wrap:anywhere}.forum-thread-title:hover{text-decoration:underline}.forum-thread-title em{font-size:calc(var(--ui-font-scale) * 11px);font-family:var(--font-body);border:1px solid #ae8058;color:var(--gold2);padding:2px 5px;margin-right:8px}.forum-thread p{margin:6px 0;color:var(--text-secondary);font-size:calc(var(--ui-font-scale) * 13px);max-height:3.4em;overflow:hidden;overflow-wrap:anywhere}.forum-thread aside{font-size:calc(var(--ui-font-scale) * 12px);color:var(--text-secondary)}.forum-thread aside b,.forum-thread aside time,.forum-thread aside small{display:block;line-height:1.9}.forum-thread aside b{color:var(--paper);font-weight:normal}.forum-pages{display:flex;align-items:center;justify-content:center;gap:16px;font-size:calc(var(--ui-font-scale) * 12px);color:var(--text-secondary);padding:18px}.forum-floor{display:grid;grid-template-columns:170px minmax(0,1fr);border:1px solid var(--line);margin-top:-1px}.forum-floor aside{padding:24px 18px;text-align:center;background:rgba(100,130,130,.05);border-right:1px solid var(--line)}.forum-avatar{width:54px;height:54px;margin:0 auto 14px;border:1px solid var(--gold);display:grid;place-items:center;font-size:calc(var(--ui-font-scale) * 25px);font-family:var(--font-title);color:var(--gold2);background:rgba(138,119,76,.1)}.forum-floor aside b{display:block;font-weight:normal;color:var(--paper);font-size:calc(var(--ui-font-scale) * 13px)}.forum-floor aside small{display:block;font-size:calc(var(--ui-font-scale) * 11px);color:var(--text-secondary);margin-top:10px}.forum-floor-main{min-width:0;padding:24px 28px;display:flex;flex-direction:column}.forum-floor h2{font-size:calc(var(--ui-font-scale) * 23px);font-family:var(--font-title);margin:0 0 22px;color:var(--paper)}.forum-body{white-space:pre-wrap;overflow-wrap:anywhere;font-size:calc(var(--ui-font-scale) * 15px);line-height:1.95;font-family:var(--font-body);color:var(--paper)}.forum-floor footer{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:26px;padding-top:12px;border-top:1px dashed var(--line)}.forum-vote{background:transparent;border:1px solid var(--line);color:var(--text-secondary);font-size:calc(var(--ui-font-scale) * 12px);font-family:var(--font-body);padding:5px 10px;cursor:pointer}.forum-tools{text-align:right;padding:12px 0}.forum-pending{border:1px solid #b58a51;background:rgba(170,125,60,.08);padding:18px 22px;margin:14px 0}.forum-pending h3{margin:0 0 8px;color:var(--gold2);font-size:calc(var(--ui-font-scale) * 18px);font-family:var(--font-title)}.forum-pending p{font-size:calc(var(--ui-font-scale) * 13px);overflow-wrap:anywhere;white-space:pre-wrap}.forum-pending small{margin-left:12px}.forum-compose{border:1px solid var(--line);padding:22px 28px;margin-top:16px}.forum-compose h3{font-size:calc(var(--ui-font-scale) * 20px);font-family:var(--font-title);color:var(--gold2);margin:0 0 10px}.forum-compose label{display:block;color:var(--text-secondary);font-size:calc(var(--ui-font-scale) * 12px);margin:14px 0 6px}.forum-compose input,.forum-compose textarea{display:block;width:100%;box-sizing:border-box}.forum-compose textarea{min-height:170px;resize:vertical;line-height:1.9;margin-bottom:15px}.forum-compose .note{margin-left:12px}.forum-quiet{padding:20px 0;color:var(--text-secondary)}.forum-rules{font-size:calc(var(--ui-font-scale) * 12px);color:var(--text-secondary);line-height:1.8;margin-top:18px}.forum-rules summary{cursor:pointer}.forum button:disabled{opacity:.45;cursor:default}html[data-theme="light"] .forum-banner{background:linear-gradient(110deg,#e9eee4,#fffaf0)}html[data-theme="light"] .forum-thread-title{color:#61440f}html[data-theme="light"] .forum-floor aside{background:#f1eee5}html[data-theme="light"] .forum-floor-main,html[data-theme="light"] .forum-compose{background:rgba(255,253,248,.7)}
+@media(max-width:850px){.forum-list-head,.forum-thread{grid-template-columns:45px minmax(0,1fr) 110px;gap:10px;padding-left:12px;padding-right:12px}.forum-floor{grid-template-columns:125px minmax(0,1fr)}.forum-floor-main{padding:20px}.forum-banner{padding:20px;gap:12px}.forum-tabs .note{width:100%}}
+/* 0.8 诸世论道 v2：锁定回复、表决面板、回收站与四分类 */
+.forum-thread-title em.done{border-color:var(--jade);color:var(--jade)}
+.forum-badge.done{border:1px solid var(--jade);color:var(--jade);font-size:calc(var(--ui-font-scale) * 12px);padding:3px 8px}
+.forum-compose.forum-locked{border-style:dashed;background:rgba(120,140,130,.05)}
+.forum-compose.forum-locked h3{color:var(--text-secondary)}
+.forum-locked b{color:var(--gold2)}
+.forum-vote.readonly{opacity:.8;cursor:default}
+.forum-vote-panel textarea{display:block;width:100%;box-sizing:border-box;min-height:70px;margin:8px 0 12px;line-height:1.8}
+.forum-vote-panel label{display:block;font-size:calc(var(--ui-font-scale) * 12px);color:var(--text-secondary);margin-top:12px}
+.forum-vote-panel .btn{margin-right:8px}
+.forum-deleted{border-color:var(--line2);background:rgba(120,140,130,.07)}
+.forum-deleted h3{color:var(--text-secondary)}
+.forum-reasons{margin:10px 0;font-size:calc(var(--ui-font-scale) * 13px);color:var(--text-secondary)}
+.forum-reasons summary{cursor:pointer}
+.forum-reasons ul{margin:6px 0 0 18px;padding:0}
+.forum-reasons li{margin:3px 0;overflow-wrap:anywhere}
+.forum-thread-deleted .forum-thread-title{color:var(--text-secondary)}
+.forum-thread-deleted .forum-thread-title em{border-color:var(--line2);color:var(--text-secondary)}
+html[data-theme="light"] .forum-compose.forum-locked{background:#f4f1e8}
+html[data-theme="light"] .forum-deleted{background:#f2efe5}
+
+
+/* ===== 0.11 · 玄墨金章（A）论坛视觉层 ===== */
+.forum-banner{background:var(--panel);border-color:var(--line2);position:relative}
+.forum-banner::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;
+  background:linear-gradient(90deg,var(--gold),transparent 60%);opacity:.6;pointer-events:none}
+.forum-seal{background:transparent;border-color:var(--seal);color:var(--seal)}
+.forum-self strong{color:var(--ink)}
+.forum-tabs{border-bottom-color:var(--line2)}
+.forum-list-head{background:var(--panel2);border-color:var(--line)}
+.forum-list{border-color:var(--line)}
+.forum-thread{border-color:var(--line)}
+.forum-thread:hover{background:color-mix(in srgb,var(--gold) 5%,transparent)}
+.forum-thread-title{color:var(--ink);font-family:var(--font-body)}
+.forum-thread-title em{border-color:var(--line2);color:var(--gold);font-family:var(--font-ui)}
+.forum-thread p,.forum-thread aside{color:var(--muted)}
+.forum-thread aside b{color:var(--ink)}
+.forum-replies{border-color:var(--line);color:var(--ink2)}
+.forum-floor{border-color:var(--line)}
+.forum-floor aside{background:var(--panel2);border-right-color:var(--line)}
+.forum-floor-main{background:transparent}
+.forum-floor h2{color:var(--ink);font-family:var(--font-kai);letter-spacing:.08em}
+.forum-body{color:var(--ink2)}
+.forum-floor footer{border-top-color:var(--line)}
+.forum-avatar{border-color:var(--line2);color:var(--gold);background:var(--panel2)}
+.forum-compose{background:var(--panel);border-color:var(--line)}
+.forum-compose h3{color:var(--gold);font-family:var(--font-kai);letter-spacing:.1em}
+.forum-compose input,.forum-compose textarea{background:var(--panel2);color:var(--paper);border:1px solid var(--line2);font-family:var(--font-body)}
+.forum-compose label{color:var(--muted);font-family:var(--font-ui)}
+.forum-pending{border-color:var(--line2);background:color-mix(in srgb,var(--gold) 6%,transparent)}
+.forum-pending h3{color:var(--gold)}
+.forum-vote{background:transparent;border-color:var(--line);color:var(--ink2);font-family:var(--font-ui)}
+.forum-vote:hover{border-color:var(--gold);color:var(--gold)}
+.forum-tabs .active,.forum-vote.chosen{border-color:var(--seal);color:var(--seal);background:color-mix(in srgb,var(--seal) 7%,transparent)}
+.forum-pages{color:var(--muted);font-family:var(--font-ui)}
+.forum-rules{color:var(--muted)}
+.forum-deleted{border-color:var(--line);background:var(--panel2)}
+.forum-deleted h3{color:var(--ink2)}
+html[data-theme="light"] .forum-banner{background:var(--panel)}
+html[data-theme="light"] .forum-floor aside{background:var(--panel2)}
+html[data-theme="light"] .forum-floor-main,html[data-theme="light"] .forum-compose{background:var(--panel)}
+html[data-theme="light"] .forum-deleted{background:var(--panel2)}

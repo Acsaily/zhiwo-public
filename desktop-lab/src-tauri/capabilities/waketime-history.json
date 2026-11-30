@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "waketime-history",
+  "description": "Read-only archive window for one local Waketime snapshot",
+  "windows": ["waketime-history"],
+  "permissions": ["core:window:allow-close", "allow-lab-waketime-cycles", "allow-lab-waketime-cycle", "allow-lab-waketime-week", "allow-lab-waketime-review"]
+}

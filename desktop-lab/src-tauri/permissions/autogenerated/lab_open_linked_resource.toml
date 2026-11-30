@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-lab-open-linked-resource"
+description = "Enables the lab_open_linked_resource command without any pre-configured scope."
+commands.allow = ["lab_open_linked_resource"]
+
+[[permission]]
+identifier = "deny-lab-open-linked-resource"
+description = "Denies the lab_open_linked_resource command without any pre-configured scope."
+commands.deny = ["lab_open_linked_resource"]

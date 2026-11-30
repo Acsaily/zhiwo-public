@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-lab-fitness-experiment"
+description = "Enables the lab_fitness_experiment command without any pre-configured scope."
+commands.allow = ["lab_fitness_experiment"]
+
+[[permission]]
+identifier = "deny-lab-fitness-experiment"
+description = "Denies the lab_fitness_experiment command without any pre-configured scope."
+commands.deny = ["lab_fitness_experiment"]

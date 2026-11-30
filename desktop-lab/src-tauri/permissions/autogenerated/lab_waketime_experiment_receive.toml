@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-lab-waketime-experiment-receive"
+description = "Enables the lab_waketime_experiment_receive command without any pre-configured scope."
+commands.allow = ["lab_waketime_experiment_receive"]
+
+[[permission]]
+identifier = "deny-lab-waketime-experiment-receive"
+description = "Denies the lab_waketime_experiment_receive command without any pre-configured scope."
+commands.deny = ["lab_waketime_experiment_receive"]

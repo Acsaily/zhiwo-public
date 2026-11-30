@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-lab-cleanup-history"
+description = "Enables the lab_cleanup_history command without any pre-configured scope."
+commands.allow = ["lab_cleanup_history"]
+
+[[permission]]
+identifier = "deny-lab-cleanup-history"
+description = "Denies the lab_cleanup_history command without any pre-configured scope."
+commands.deny = ["lab_cleanup_history"]

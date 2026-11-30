@@ -1,0 +1,17 @@
+{
+  "name": "zhiwo-desktop-lab",
+  "version": "0.17.0",
+  "private": true,
+  "description": "Windows-only isolated Tauri/SQLite feasibility lab; not the live Zhiwo store",
+  "scripts": {
+    "prepare:ui": "node scripts/prepare-ui.cjs",
+    "build": "npm run prepare:ui && tauri build --debug --no-bundle",
+    "build:installer": "npm run prepare:ui && tauri build --config src-tauri/tauri.release.conf.json --bundles nsis",
+    "test:core": "cargo test --manifest-path src-tauri/Cargo.toml --no-default-features --lib"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.12.2",
+    "pixi-live2d-display": "0.4.0",
+    "pixi.js": "6.5.10"
+  }
+}

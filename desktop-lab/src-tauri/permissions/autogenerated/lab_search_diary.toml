@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-lab-search-diary"
+description = "Enables the lab_search_diary command without any pre-configured scope."
+commands.allow = ["lab_search_diary"]
+
+[[permission]]
+identifier = "deny-lab-search-diary"
+description = "Denies the lab_search_diary command without any pre-configured scope."
+commands.deny = ["lab_search_diary"]

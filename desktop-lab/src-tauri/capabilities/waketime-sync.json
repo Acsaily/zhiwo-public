@@ -1,0 +1,17 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "waketime-sync",
+  "description": "Local Waketime sync viewer and explicit plan confirmation",
+  "windows": ["waketime-sync"],
+  "permissions": [
+    "core:window:allow-close",
+    "allow-lab-waketime-cycles",
+    "allow-lab-waketime-cycle",
+    "allow-lab-waketime-week",
+    "allow-lab-waketime-review",
+    "allow-lab-waketime-plans-enabled",
+    "allow-lab-waketime-plans",
+    "allow-lab-waketime-save-draft",
+    "allow-lab-waketime-publish-plan"
+  ]
+}

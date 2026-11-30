@@ -1,0 +1,18 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "desktop-lab",
+  "description": "Local lab window only; no shell, arbitrary SQL, filesystem or remote permissions",
+  "windows": ["lab"],
+  "permissions": [
+    "core:default", "core:window:allow-close", "core:window:allow-destroy",
+    "allow-lab-startup-error", "allow-lab-status", "allow-lab-load", "allow-lab-save", "allow-lab-history",
+    "allow-lab-restore", "allow-lab-search-diary", "allow-lab-backup",
+    "allow-lab-avatar-location", "allow-lab-avatar-profiles", "allow-lab-database-backup", "allow-lab-database-backups",
+    "allow-lab-verify-backup", "allow-lab-restore-backup", "allow-lab-history-policy",
+    "allow-lab-set-history-policy", "allow-lab-cleanup-plan", "allow-lab-cleanup-history",
+    "allow-lab-open-task-resource", "allow-lab-open-linked-resource", "allow-lab-set-zoom",
+    "allow-lab-waketime-cycles", "allow-lab-waketime-cycle", "allow-lab-waketime-plans",
+    "allow-lab-waketime-save-draft", "allow-lab-waketime-publish-plan", "allow-lab-waketime-week",
+    "allow-lab-waketime-review", "allow-lab-waketime-experiment-receive", "allow-lab-fitness-experiment"
+  ]
+}

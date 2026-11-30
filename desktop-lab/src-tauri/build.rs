@@ -1,0 +1,39 @@
+fn main() {
+    #[cfg(feature = "desktop")]
+    tauri_build::try_build(tauri_build::Attributes::new().app_manifest(
+        tauri_build::AppManifest::new().commands(&[
+            "lab_startup_error",
+            "lab_open_task_resource",
+            "lab_open_linked_resource",
+            "lab_status",
+            "lab_load",
+            "lab_save",
+            "lab_history",
+            "lab_restore",
+            "lab_search_diary",
+            "lab_backup",
+            "lab_avatar_location",
+            "lab_avatar_profiles",
+            "lab_database_backup",
+            "lab_database_backups",
+            "lab_verify_backup",
+            "lab_restore_backup",
+            "lab_history_policy",
+            "lab_set_history_policy",
+            "lab_cleanup_plan",
+            "lab_cleanup_history",
+            "lab_set_zoom",
+            "lab_waketime_cycles",
+            "lab_waketime_cycle",
+            "lab_waketime_week",
+            "lab_waketime_review",
+            "lab_waketime_plans_enabled",
+            "lab_waketime_plans",
+            "lab_waketime_save_draft",
+            "lab_waketime_publish_plan",
+            "lab_waketime_experiment_receive",
+            "lab_fitness_experiment",
+        ]),
+    ))
+    .expect("本机命令权限构建失败");
+}

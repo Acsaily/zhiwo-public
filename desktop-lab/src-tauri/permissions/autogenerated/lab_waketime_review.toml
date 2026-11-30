@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-lab-waketime-review"
+description = "Enables the lab_waketime_review command without any pre-configured scope."
+commands.allow = ["lab_waketime_review"]
+
+[[permission]]
+identifier = "deny-lab-waketime-review"
+description = "Denies the lab_waketime_review command without any pre-configured scope."
+commands.deny = ["lab_waketime_review"]

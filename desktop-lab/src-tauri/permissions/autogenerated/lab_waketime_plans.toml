@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-lab-waketime-plans"
+description = "Enables the lab_waketime_plans command without any pre-configured scope."
+commands.allow = ["lab_waketime_plans"]
+
+[[permission]]
+identifier = "deny-lab-waketime-plans"
+description = "Denies the lab_waketime_plans command without any pre-configured scope."
+commands.deny = ["lab_waketime_plans"]

@@ -1,0 +1,36 @@
+:root{--ui-font-scale:1.3;color-scheme:light;font-family:"Microsoft YaHei",system-ui,sans-serif;background:#f6f1e6;color:#17211e;font-size:calc(var(--ui-font-scale) * 13px)}*{box-sizing:border-box}body{margin:0}button,input{font:inherit}button{border:1px solid #a48b5a;background:#fffaf0;color:#352b18;padding:6px 10px;cursor:pointer}button:hover{background:#eee4ce}button:disabled{cursor:default;color:#71756d;border-style:dashed}.lab-header{display:flex;gap:20px;align-items:center;justify-content:space-between;padding:14px 22px;border-bottom:2px solid #b3965b;background:#fffaf0}h1{font-size:calc(var(--ui-font-scale) * 22px);margin:0 0 5px;color:#614319}h1 small{font-size:calc(var(--ui-font-scale) * 13px);font-weight:400}.lab-header p{margin:0;color:#48554e}.actions{display:flex;gap:8px;flex-wrap:wrap}.notice{padding:9px 22px;background:#efe1bb;border-bottom:1px solid #c9b57e;line-height:1.7}.status-row{display:flex;align-items:center;gap:10px;padding:8px 22px;background:#fffdf7;border-bottom:1px solid #c9bea6;min-height:44px}.status-row span{font-size:calc(var(--ui-font-scale) * 12px)}#dirtyState{margin-right:auto;font-weight:600;color:#8a4b19}main{height:calc(100vh - 196px);min-height:500px}iframe{display:block;border:0;width:100%;height:100%;background:#f6f1e6}iframe[hidden]{display:none}#diagnostics{padding:18px 22px;overflow:auto;max-height:100%}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}article{border:1px solid #b5a480;background:#fffaf0;padding:16px;margin-bottom:14px;min-width:0}article h2{font-size:calc(var(--ui-font-scale) * 16px);margin:0 0 10px;color:#614319}p{line-height:1.75;overflow-wrap:anywhere}label{display:block;margin:10px 0}input{border:1px solid #a99d84;padding:6px;max-width:100%;background:#fffdf8;color:#17211e}#history{margin-top:12px}.history-row{display:flex;gap:10px;align-items:center;border-top:1px solid #ddd3be;padding:8px 0}.history-row span{flex:1;line-height:1.6}.sql-hit{border-top:1px solid #ddd3be;padding:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}.avatar-placeholder{border:2px double #3d8e76;border-radius:14px 2px;padding:10px;width:130px;text-align:center;font-size:calc(var(--ui-font-scale) * 35px);color:#246b55}.avatar-placeholder small{font-size:calc(var(--ui-font-scale) * 10px);display:block}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;line-height:1.7;color:#294c3e}dialog{max-width:600px;border:1px solid #aa8f56;background:#fffaf0;color:#17211e;padding:22px}dialog::backdrop{background:#17211e66}dialog h2{font-size:calc(var(--ui-font-scale) * 18px);margin:0}dialog .actions{justify-content:flex-end}button:focus-visible,input:focus-visible{outline:2px solid #287a63;outline-offset:3px}
+:root{height:100%}body{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}.lab-header,.notice,.status-row{flex-shrink:0}.status-row{flex-wrap:wrap}main{flex:1;height:auto;min-height:0;overflow:hidden}.history-row span{white-space:pre-line;overflow-wrap:anywhere}.history-row button{flex-shrink:0}.grid h3{font-size:calc(var(--ui-font-scale) * 14px)}#keepRecent,#maxMiB,#keepDailyDays{width:100px}
+#startupError{margin:0;padding:16px 22px;color:#812719;background:#fff0e8;border-bottom:1px solid #b36b54}
+
+
+/* ===== 0.11 · 玄墨金章（A）桌面外壳 ===== */
+:root{background:#f2ede1;color:#1d221e;font-family:"Noto Sans SC","NotoSansSC-VF","Microsoft YaHei",system-ui,sans-serif}
+body{background:#f2ede1;color:#1d221e}
+.lab-header{background:#faf7ee;border-bottom:1px solid rgba(92,73,39,.42);box-shadow:inset 0 3px 0 rgba(138,106,47,.10)}
+h1{font-family:"STKaiti","KaiTi",serif;font-weight:400;letter-spacing:.08em;color:#5f471f}
+h1 small{color:#7c8478;font-family:"Noto Sans SC",sans-serif}
+.lab-header p{color:#4b554c}
+button{background:transparent;border-color:rgba(92,73,39,.34);color:#4b554c;font-family:"Noto Sans SC","NotoSansSC-VF",sans-serif}
+button:hover{background:#f0eadb;border-color:#8a6a2f;color:#5f471f}
+button:disabled{color:#7c8478;border-style:dashed}
+.notice{background:#f0eadb;border-bottom-color:rgba(92,73,39,.24);color:#4b554c}
+.status-row{background:#faf7ee;border-bottom-color:rgba(92,73,39,.24);color:#4b554c}
+#dirtyState{color:#a23b2a;font-weight:600}
+main{background:#f2ede1}
+iframe{background:#f2ede1}
+article{background:#faf7ee;border-color:rgba(92,73,39,.24)}
+article h2{color:#5f471f;font-family:"STKaiti","KaiTi",serif;letter-spacing:.06em}
+dialog{background:#faf7ee;color:#1d221e;border-color:rgba(92,73,39,.42)}
+dialog h2{font-family:"STKaiti","KaiTi",serif;font-weight:400}
+input{border-color:rgba(92,73,39,.34);background:#fffdf8;color:#1d221e;font-family:"Noto Sans SC",sans-serif}
+button:focus-visible,input:focus-visible{outline-color:#1d6b57}
+.history-row,.sql-hit{border-top-color:rgba(92,73,39,.18)}
+pre{color:#2c4a3e}
+.avatar-placeholder{border-color:#2c6b58;color:#1d6b57}
+
+/* 0.12 · 面板模式收起外壳头部与提示，顶栏只留面板自己的一排 */
+html[data-view="app"] .lab-header,html[data-view="app"] .notice,html[data-view="app"] .status-row{display:none}
+html[data-view="app"][data-alert="1"] .lab-header{display:flex}
+html[data-view="app"][data-alert="1"] .status-row{display:flex}
+html[data-view="app"] main{display:flex;flex-direction:column;flex:1;min-height:0}
+html[data-view="app"] #prototype{flex:1;height:100%;min-height:0}

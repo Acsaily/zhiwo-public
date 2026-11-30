@@ -1,0 +1,24 @@
+#avatarPanel{position:fixed;left:20px;right:auto;bottom:18px;width:245px;height:330px;z-index:90;pointer-events:none;background:transparent;border:0;box-shadow:none}
+#avatarPanel[hidden],#avatarMenu[hidden],#avatarStatus[hidden]{display:none}
+#avatarCanvas{width:100%;height:100%;pointer-events:auto;cursor:grab;touch-action:none;user-select:none;background:transparent;overflow:hidden}
+#avatarCanvas:active{cursor:grabbing}#avatarCanvas:focus-visible{outline:1px dashed #ab8e56;outline-offset:-2px}#avatarCanvas canvas{display:block}
+@media(min-width:1800px){#avatarPanel{width:588px;height:792px}}
+#avatarStatus{position:absolute;bottom:0;left:0;right:0;background:#fff8e9f5;color:#492d18;border:1px solid #ab8e56;padding:7px;font-size:12px;line-height:1.5;overflow-wrap:anywhere;pointer-events:auto}
+#avatarMenu{position:fixed;z-index:100;width:238px;padding:12px;background:#fffaf2;color:#25382d;border:1px solid #ab8e56;box-shadow:0 5px 18px #162b2733;border-radius:5px;font-size:12px}
+#avatarMenu>b{display:block;margin-bottom:8px}.avatar-actions{display:flex;flex-wrap:wrap;gap:6px}.avatar-actions button{font-size:12px;padding:4px 8px}.avatar-actions label{display:flex;align-items:center;gap:6px;margin:5px 0}.avatar-actions input{padding:0;width:155px}#avatarMenu>small{display:block;margin-top:8px;font-size:10px;line-height:1.6;color:#4f6054}
+#avatarMenu{max-height:calc(100vh - 16px);overflow:auto}#avatarMenu details{border-top:1px solid #dacdae;padding:7px 0}#avatarMenu summary{cursor:pointer;margin-bottom:7px}#avatarMenu input[type=checkbox]{width:auto;accent-color:#287a63}#avatarMenu button[aria-pressed=true]{background:#dceadd;border-color:#287a63}
+
+
+/* ===== 0.11 · 玄墨金章（A）悬浮小人菜单 ===== */
+#avatarStatus{background:#faf7eee8;color:#1d221e;border-color:rgba(138,106,47,.5);font-family:"Noto Sans SC","NotoSansSC-VF",sans-serif}
+#avatarMenu{background:#faf7ee;color:#1d221e;border-color:rgba(92,73,39,.42);box-shadow:0 10px 30px rgba(56,49,36,.16);border-radius:2px;font-family:"Noto Sans SC","NotoSansSC-VF",sans-serif}
+#avatarMenu summary,#avatarMenu>b{font-family:"STKaiti","KaiTi",serif;font-size:13px;letter-spacing:.06em;color:#5f471f}
+#avatarMenu details{border-top-color:rgba(92,73,39,.2)}
+#avatarMenu>small{color:#7c8478}
+#avatarMenu input[type=checkbox]{accent-color:#1d6b57}
+#avatarMenu button[aria-pressed=true]{background:#f0eadb;border-color:#8a6a2f;color:#5f471f}
+#avatarCanvas:focus-visible{outline-color:#8a6a2f}
+
+/* The space reports an empty dock below inspector controls; never cover them. */
+#avatarPanel.space-corner{opacity:.97}
+#avatarPanel.space-no-room{visibility:hidden;pointer-events:none}

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-lab-database-backup"
+description = "Enables the lab_database_backup command without any pre-configured scope."
+commands.allow = ["lab_database_backup"]
+
+[[permission]]
+identifier = "deny-lab-database-backup"
+description = "Denies the lab_database_backup command without any pre-configured scope."
+commands.deny = ["lab_database_backup"]

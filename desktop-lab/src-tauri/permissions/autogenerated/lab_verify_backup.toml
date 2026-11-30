@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-lab-verify-backup"
+description = "Enables the lab_verify_backup command without any pre-configured scope."
+commands.allow = ["lab_verify_backup"]
+
+[[permission]]
+identifier = "deny-lab-verify-backup"
+description = "Denies the lab_verify_backup command without any pre-configured scope."
+commands.deny = ["lab_verify_backup"]

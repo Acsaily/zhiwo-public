@@ -9,35 +9,15 @@ document.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();e.
 addEventListener('message',e=>{if(e.source!==frame.contentWindow)return;if(e.data?.type==='zhiwo-zoom')nudgeZoom(Number(e.data.delta)||0);else if(e.data?.type==='zhiwo-zoom-reset')applyZoom(1);});
 addEventListener('keydown',e=>{if(e.ctrlKey&&(e.key==='0'||e.key==='`')){e.preventDefault();applyZoom(1);}});
 const invoke=(command,args={})=>window.__TAURI__.core.invoke(command,args);
-window.labWaketimeList = (cursor, archive) => invoke('lab_waketime_cycles', { cursor, archive });
-window.labWaketimeCycle = (cycleId, archive) => invoke('lab_waketime_cycle', { cycleId, archive });
-window.labWaketimePlans = () => invoke('lab_waketime_plans');
-window.labWaketimeSaveDraft = (planId, draft) => invoke('lab_waketime_save_draft', { planId, draft });
-window.labWaketimePublishPlan = (planId, version) => invoke('lab_waketime_publish_plan', { planId, version });
+Object.assign(window,ZhiwoLedgerConnections.create(invoke,{
+  experiment:window.zhiwoExperiment,
+  fitnessIntegrated:window.zhiwoFitnessIntegrated,
+  waketimeIntegrated:window.zhiwoIntegrated,
+}));
+Object.assign(window,ZhiwoResourceOpening.create(state,invoke));
 if (window.zhiwoExperiment) {
   for (const id of ['pickImport', 'toggleAvatar', 'switchAvatar']) byId(id).hidden = true;
 }
-if (window.zhiwoExperiment || window.zhiwoFitnessIntegrated) {
-  window.labFitnessExperiment = (action, payload) => invoke('lab_fitness_experiment', { action, payload });
-}
-if (window.zhiwoExperiment || window.zhiwoIntegrated) {
-  window.labWaketimeIntegration = {
-    experiment: Boolean(window.zhiwoExperiment),
-    week: start => invoke('lab_waketime_week', { start }),
-    review: start => invoke('lab_waketime_review', { start }),
-    receive: window.zhiwoExperiment ? () => invoke('lab_waketime_experiment_receive') : null,
-  };
-}
-window.labOpenLinkedResource=async (bindingId,resourceId)=>{
-  if(!state.ready||state.fatal||state.recovery||state.busy)throw Error('存档暂不可用');
-  await state.autosave.flush();if(state.autosave.error)throw Error('请先重试保存，再打开资料');
-  return invoke('lab_open_linked_resource',{bindingId,resourceId});
-};
-window.labOpenTaskResource=async request=>{
-  if(!state.ready||state.fatal||state.recovery||state.busy)throw Error('请先处理存档载入／恢复，再打开资料');
-  await state.autosave.flush();if(state.autosave.error)throw Error('当前任务尚未保存，请先重试保存后打开资料');
-  return invoke('lab_open_task_resource',{request});
-};
 function result(message,error=false){byId('operationResult').textContent=message;byId('operationResult').style.color=error?'#96372c':'#294c3e';}
 function markDirty(value){state.dirty=value;byId('dirtyState').textContent=state.autosave?.error?'保存失败 · 改动暂留本机，请重试':value?'正在保存到本地数据库……':'已自动保存进 SQLite';postShellStatus();}
 function postShellStatus(){

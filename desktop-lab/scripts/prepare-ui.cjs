@@ -36,7 +36,7 @@ const prototype=source.replace(/\blocalStorage\b/g,'desktopStorage')
   .replace('let fitnessStartupMigration=true;','let fitnessStartupMigration=false;')
   .replace('</body>','<script src="prototype-bridge.js"></script></body>');
 fs.writeFileSync(path.join(dist,'prototype.html'),prototype);
-for(const file of ['index.html','lab.css','lab.js','prototype-bridge.js','desktop-storage.js','autosave.js','journal.js','avatar-behavior.js','avatar-profiles.js','avatar.js','avatar.css','waketime-history.html','waketime-history.js']){
+for(const file of ['index.html','lab.css','lab.js','resource-opening.js','ledger-connections.js','prototype-bridge.js','desktop-storage.js','autosave.js','journal.js','avatar-behavior.js','avatar-profiles.js','avatar.js','avatar.css','waketime-history.html','waketime-history.js']){
   const target=path.join(dist,file);
   if(file==='index.html'){
     const shell=fs.readFileSync(path.join(root,'ui',file),'utf8');

@@ -1,6 +1,6 @@
 {
   "name": "zhiwo-desktop-lab",
-  "version": "0.17.0",
+  "version": "0.17.1",
   "private": true,
   "description": "Windows-only isolated Tauri/SQLite feasibility lab; not the live Zhiwo store",
   "scripts": {

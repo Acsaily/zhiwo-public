@@ -194,33 +194,31 @@ function newTaskInAdventure(id){editProjectTask(null,id);}
 
 /* 日记只存正文与日期等结构化字段，不向成长事件写入日记内容。 */
 const diaryDrafts=new Map();
-const diaryFingerprint=e=>JSON.stringify(e?{id:e.id,title:e.title,body:e.body,updatedAt:e.updatedAt}:null);
+const diaryFingerprint=ZhiwoDiary.fingerprint;
 function diaryEntry(date){return (D.diary||[]).find(e=>e.date===date);}
 function diaryDraft(date){
-  if(!diaryDrafts.has(date)){const e=diaryEntry(date);diaryDrafts.set(date,{date,title:e?.title||'',body:e?.body||'',base:diaryFingerprint(e)});}
+  if(!diaryDrafts.has(date))diaryDrafts.set(date,ZhiwoDiary.draft(date,diaryEntry(date)));
   return diaryDrafts.get(date);
 }
-function diaryDirty(d){const e=diaryEntry(d.date);return d.title!==(e?.title||'')||d.body!==(e?.body||'');}
+function diaryDirty(d){return ZhiwoDiary.dirty(d,diaryEntry(d.date));}
 function updateDiaryDraft(key,value){
   const d=diaryDraft(S.diaryDate||today());if(!['title','body'].includes(key))return;d[key]=value;
   const status=$('diarySaveState');if(status)status.textContent=diaryDirty(d)?'未保存 · 切换页面暂留草稿，关闭前请保存':diaryEntry(d.date)?'已保存':'这一天还没有日记';
 }
 function openDiaryDate(date){if(!validPlanDate(date)){renderDiarySurface();toast('请选择有效日期。');return;}S.diaryDate=date;renderDiarySurface();}
 function renderDiarySurface(){if(S.tab==='diary'){$('stage').innerHTML=viewDiary();bind();}}
-function diaryMatches(query){
-  const terms=String(query||'').trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
-  return (D.diary||[]).filter(e=>terms.every(t=>(e.date+'\n'+e.title+'\n'+e.body).toLocaleLowerCase().includes(t))).sort((a,b)=>b.date.localeCompare(a.date));
-}
+function diaryMatches(query){return ZhiwoDiary.search(D.diary||[],query);}
 function searchDiary(query){S.diaryQuery=query;S.diaryPage=0;renderDiarySurface();}
 function turnDiaryPage(delta){S.diaryPage=Math.max(0,(S.diaryPage||0)+delta);renderDiarySurface();}
 function saveDiary(){
   const date=S.diaryDate||today(),d=diaryDraft(date),existing=diaryEntry(date);
-  if(!validPlanDate(date)||!d.body.trim()){toast('先写下日记正文；删除请使用删除按钮。');return false;}
-  if(d.base!==diaryFingerprint(existing)){toast('已保存日记在导入或回档后发生变化。草稿仍保留，请复制草稿后重新载入，避免覆盖。');return false;}
-  if(!diaryDirty(d)){toast('没有新的改动。');return true;}
+  const status=ZhiwoDiary.saveStatus(d,existing,validPlanDate(date));
+  if(status==='empty'){toast('先写下日记正文；删除请使用删除按钮。');return false;}
+  if(status==='changed'){toast('已保存日记在导入或回档后发生变化。草稿仍保留，请复制草稿后重新载入，避免覆盖。');return false;}
+  if(status==='unchanged'){toast('没有新的改动。');return true;}
   const ok=taskBoardTransaction(()=>{
     const e=diaryEntry(date),now=localMinute();
-    if(e)Object.assign(e,{title:d.title,body:d.body,updatedAt:now});
+    if(e)Object.assign(e,ZhiwoDiary.update(d,now));
     else D.diary.push({id:nextId('diary-'),date,title:d.title,body:d.body,createdAt:now,updatedAt:now});
   },'');
   if(ok){d.base=diaryFingerprint(diaryEntry(date));renderDiarySurface();toast('日记已保存在本地，记得定期导出整包备份。');}

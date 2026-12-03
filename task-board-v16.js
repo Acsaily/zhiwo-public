@@ -60,15 +60,13 @@ function placeBoardTasks(ids,date,period,beforeId){
   if(selected.some(n=>isPracticeOccurrence(n)&&practiceCountForPlan(n)&&(n.plan!==date||periodOf(n)!==period))){toast('这次安排已推进，请新增安排；修炼历史不会被挪到其他日期。');return false;}
   if(selected.some(n=>isPracticeOccurrence(n)&&isDone(n)&&n.plan!==date))return false;
   if(!daily.created.length&&beforeId===undefined&&selected.every(n=>n.plan===date&&periodOf(n)===period))return true;
-  const selectedIds=new Set(selected.map(n=>n.id)),current=slotTasks(date,period),rest=current.filter(n=>!selectedIds.has(n.id));
-  let position=beforeId==null?rest.length:rest.findIndex(n=>n.id===beforeId);if(position<0)position=rest.length;
-  const destination=[...rest.slice(0,position),...selected,...rest.slice(position)];
-  if(current.map(n=>n.id).join('\0')===destination.map(n=>n.id).join('\0')&&selected.every(n=>n.plan===date&&periodOf(n)===period))return true;
+  const current=slotTasks(date,period),destination=ZhiwoTaskSchedule.arrange(current,selected,beforeId);
+  if(ZhiwoTaskSchedule.sameOrder(current,destination)&&selected.every(n=>n.plan===date&&periodOf(n)===period))return true;
   const sources=selected.filter(n=>n.plan).map(n=>[n.plan,periodOf(n)]);
   const moved=!!daily.created.length||selected.some(n=>n.plan!==date||periodOf(n)!==period);
   return taskBoardTransaction(()=>{
-    nodes().push(...daily.created);selected.forEach(n=>{n.plan=date;n.planPeriod=period;});destination.forEach((n,i)=>{n.planOrder=i;});
-    sources.forEach(([d,p])=>{if(d!==date||p!==period)slotTasks(d,p).forEach((n,i)=>{n.planOrder=i;});});
+    nodes().push(...daily.created);ZhiwoTaskSchedule.place(selected,date,period,destination);
+    sources.forEach(([d,p])=>{if(d!==date||p!==period)ZhiwoTaskSchedule.rank(slotTasks(d,p));});
   },(moved?'安排任务：':'调整排期顺序：')+selected.map(n=>n.n).join('、'),date+' · '+periodName(period));
 }
 function commitBoardTaskPlan(id,date,period,title){
@@ -79,7 +77,7 @@ function commitBoardTaskPlan(id,date,period,title){
   return taskBoardTransaction(()=>{
     if(isPracticeOccurrence(n))n.cancelledPlan={date:n.plan,period:periodOf(n),order:n.planOrder??null,cancelledAt:localMinute()};
     n.plan='';delete n.planPeriod;delete n.planOrder;
-    slotTasks(...original).forEach((item,i)=>{item.planOrder=i;});
+    ZhiwoTaskSchedule.rank(slotTasks(...original));
   },title+n.n,'只取消排期，任务与完成记录保留。');
 }
 function moveScheduledTask(id,direction){

@@ -14,6 +14,7 @@ test('空库不带记录，示例只在内存生成',()=>{
   const data = Offline.blank();
   const before = JSON.stringify(data);
   assert.equal(data.workorderBoard.tasks.length,0);
+  assert.deepEqual(ZhiwoWeek.imported(data),{waketime:false,fitness:false});
   assert.equal(ZhiwoHistory.example().rows.length,168);
   assert.ok(WorkAnalytics.example(today()).tasks.length);
   assert.equal(JSON.stringify(data),before);
@@ -39,6 +40,7 @@ test('作息跨午夜归入醒来日，重复导入只统计一次',()=>{
   };
   const {next} = Offline.preview(Offline.blank(),pack);
   const {cycles} = Offline.preview(next,pack).next;
+  assert.deepEqual(ZhiwoWeek.imported(next),{waketime:true,fitness:false});
   assert.equal(cycles.length,1);
   assert.deepEqual(Offline.preview(Offline.blank(),{...pack,trend:[]}).next.cycles,cycles);
   const [day] = ZhiwoWeek.sleepDays([today()],cycles);
@@ -54,6 +56,7 @@ test('训练排除热身和跳过，保留小数重量及便签',()=>{
   },trainingNotes:[{day:today(),text:'合成便签'}]}};
   const {next} = Offline.preview(Offline.blank(),pack);
   const [day] = ZhiwoWeek.training([today()],next.fitness,Date.parse('2026-10-13'));
+  assert.deepEqual(ZhiwoWeek.imported(next),{waketime:false,fitness:true});
   assert.equal(day.load,1);
   assert.equal(day.entries[0].load,77.25);
   assert.equal(day.note,'合成便签');

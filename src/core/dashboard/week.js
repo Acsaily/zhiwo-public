@@ -2,6 +2,12 @@ window.ZhiwoWeek = (() => {
   const dates = (end=today(),length=7) => Array.from({length},(_,index)=>
     new Date(Date.parse(end)+(index+1-length)*86400000).toISOString().slice(0,10));
   const enabled = id => ZhiwoModules.mounted().some(module=>module.id===id);
+  function imported(data) {
+    return {
+      waketime:data.cycles.length>0,
+      fitness:data.fitness.records.length>0 || data.fitness.trainingNotes.length>0
+    };
+  }
   const wake=range=>sleepDays(range,D.cycles);
   function weekSummary(report) {
     const dates=(report.days||[]).map(day=>day.date);
@@ -142,5 +148,5 @@ window.ZhiwoWeek = (() => {
         load:gym?.load??null,groups:gym?.groups||{},count:gym?.count??null,muscles:gym?.muscles,note:gym?.note};
     });
   }
-  return {dates,enabled,wake,weekSummary,sleepDays,training,read,paired,recovery,align};
+  return {dates,enabled,imported,wake,weekSummary,sleepDays,training,read,paired,recovery,align};
 })();

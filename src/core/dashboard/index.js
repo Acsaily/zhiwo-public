@@ -20,7 +20,7 @@ window.ZhiwoDashboard = (() => {
       ['fitness','本周训练',stats.sessions,'次','orange','count'],
       ['analysis-lab','在跑策略实验',running.length,'项','purple']
     ];
-    const sources=[['waketime',rows.some(row=>row.study!=null || row.sleep!=null)],['fitness',rows.some(row=>row.load!=null)]].filter(([id])=>ZhiwoWeek.enabled(id));
+    const sources=Object.entries(ZhiwoWeek.imported(D)).filter(([id])=>ZhiwoWeek.enabled(id));
     const records=sources.filter(([,ok])=>ok).length;
     const status=window.zhiwoReadOnly?'只读副本':!sources.length?'本机记录':!records?'等待导入':records===sources.length?'已读取':'部分导入';
     return `<section class="cockpit-panel brief">${readings.map(([icon,title,value,unit,color,key])=>`

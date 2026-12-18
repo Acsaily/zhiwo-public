@@ -1,0 +1,101 @@
+.zw-work:has(.sensor-lab) {padding:10px 24px 14px}
+.zw-work:has(.sensor-lab) .zw-links {margin-bottom:9px}
+.sensor-lab .zw-heading {margin:0 0 10px}
+.sensor-lab .zw-heading>div:first-child,.lab-head,.lab-advice header,.lab-body,.lab-body>div>div,.heat-card>div,.lab-notes>div,.tier-list>div {
+  display:flex;align-items:center;gap:12px
+}
+.sensor-lab h1 {margin:0;font-size:23px}
+.scale-badge {display:inline-block;border-radius:5px;background:var(--tint);padding:4px 9px;color:var(--accent);font-size:12px;letter-spacing:0}
+.zw-heading .scale-controls {gap:5px}
+.zw-heading .scale-controls button {padding:6px 10px;font-size:13px}
+.scale-controls [data-cross=live] {margin-left:10px}
+.lab-content,.fitness-grid {display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.lab-content section {padding:10px 17px}
+.lab-head {flex-wrap:wrap;min-height:25px;margin-bottom:4px;font-size:13px;color:var(--muted)}
+.lab-head :is(h2,h3),.lab-advice h3,.lab-notes span {margin-right:auto}
+.lab-head h2 {font-size:16px;color:var(--ink)}
+.lab-head strong,.heat-card strong {color:var(--accent);font:600 19px "Segoe UI",var(--font-body)}
+.lab-head button,.lab-head #labMovement {padding:4px 10px;font-size:13px}
+.lab-head #labMovement {width:auto;max-width:210px;background:var(--well);color:var(--ink)}
+.lab-head .point-info {color:var(--ink2);font-size:12px}
+.lab-key {color:var(--accent)}
+.lab-green {color:var(--trace)}
+.lab-amber {color:var(--orange)}
+.sensor-lab .lab-plot,.sensor-lab .heat-map {display:block;width:100%;height:auto;font:13px Consolas,var(--font-body);fill:var(--ink2)}
+.lab-plot [data-point] {cursor:crosshair}
+.lab-plot [data-point]:is(:focus,:hover) {fill:var(--accent);fill-opacity:.13;outline:none}
+.sensor-lab .lab-empty {padding:26px;text-align:center;color:var(--muted);font-size:14px}
+.sensor-lab .monitor-stack {height:9px;margin:7px 0}
+.sensor-lab .wake-tiers {margin:8px 0 12px;gap:9px}
+.sensor-lab .wake-tiers button {display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 5px;padding:7px 12px;text-align:left;font-size:13px}
+.sensor-lab .wake-tiers b {grid-row:1/3;grid-column:2;font-size:21px;color:var(--tier)}
+.wake-tiers small,.tier-list small,.lab-body small {color:var(--muted);font-size:12px}
+.sensor-lab .wake-detail {margin:0;grid-template-columns:30% minmax(0,1fr);gap:20px}
+.sensor-lab .wake-detail h3 {font-size:14px;color:var(--ink)}
+.sensor-lab .wake-detail>div:first-child {border-right:1px solid var(--line);padding-right:20px}
+.tier-list {overflow:auto;max-height:147px;font-size:13px;color:var(--ink2);scrollbar-width:thin}
+.tier-list>div {padding:7px 0;border-bottom:1px solid var(--line)}
+.tier-list span {flex:1}
+.tier-list b {color:var(--accent)}
+.fitness-grid {grid-template-columns:minmax(0, .85fr) minmax(0,1.15fr)}
+.lab-body {gap:6%;height:143px}
+.lab-body .anatomy {width:39%;height:100%}
+.lab-body>div {flex:1;margin-right:5%}
+.lab-body>div>div {font-size:13px;line-height:1.8;justify-content:space-between}
+.lab-body span {min-width:80px}
+.lab-body small {width:54px;text-align:right}
+.capacity {padding:4px 0 0;display:grid;gap:0;font-size:14px}
+.capacity>div {display:grid;grid-template-columns:20px 1fr 42px 56px;gap:14px;align-items:center}
+.capacity>div>div {position:relative;display:flex;align-items:center;height:30px}
+.capacity>div:not(:last-child)>div::before,.capacity>div:not(:last-child)>div::after {content:"";position:absolute}
+.capacity>div:not(:last-child)>div::before {width:100%;height:8px;border-radius:4px;background:var(--line)}
+.capacity>div:not(:last-child)>div::after {
+  height:100%;left:var(--zone);width:var(--zone);background:color-mix(in srgb,var(--trace) 14%,transparent);
+  border-inline:1px dashed var(--trace)
+}
+.capacity i {display:block;height:8px;position:relative;z-index:1;border-radius:4px}
+.capacity strong {text-align:right;font:600 17px "Segoe UI",sans-serif}
+.capacity span {font-size:13px}
+.capacity .capacity-axis>div {height:18px;grid-column:2}
+.capacity-axis span {position:absolute;transform:translateX(-50%);font-size:12px;color:var(--muted);white-space:nowrap}
+.sensor-lab .strength .lab-plot {height:132px}
+.rhythm-grid {grid-template-columns:minmax(0,1.28fr) minmax(0,1fr)}
+.sensor-lab .heat-map {width:auto;max-width:77%;height:107px;font-size:11px}
+.heat-card>div {justify-content:space-around}
+.heat-card aside {font-size:13px;color:var(--ink2)}
+.heat-card strong {display:block;color:var(--trace);margin-bottom:3px}
+.heat-key {display:flex;gap:4px}
+.heat-key i {height:10px;width:10px;background:var(--trace);border-radius:2px}
+.lab-notes>div {padding:7px 0;font-size:13px;line-height:1.6;border-top:1px solid var(--line)}
+.lab-notes span {text-overflow:ellipsis;overflow:hidden;white-space:nowrap;color:var(--ink2)}
+.lab-notes small {color:var(--orange);font-size:12px;white-space:nowrap}
+.lab-advice .advice-grid {gap:10px}
+.lab-advice .advice-grid article {padding:8px 15px 10px}
+.lab-advice header {flex-wrap:wrap;gap:3px 12px}
+.lab-advice h3 {font-size:15px}
+.lab-advice .advice-grid article>div {display:grid;gap:2px 20px;padding-top:5px;margin-top:3px}
+.lab-advice .advice-grid p {margin:0;line-height:1.5;font-size:13px}
+.lab-advice p b {display:inline-block;min-width:54px;font-weight:500}
+#labAdvice .lab-advice {margin-top:12px}
+.lab-advice.cross article>div {grid-template-columns:1fr 1fr}
+.lab-strategy #labPool {flex:1;min-width:0}
+.lab-pool summary {cursor:pointer;color:var(--accent);font-size:14px;list-style:none}
+.lab-pool summary::after {content:" ▾"}
+.lab-pool[open] summary::after {content:" ▴"}
+.lab-pool>div {display:grid;margin-top:8px;gap:5px}
+.lab-pool button {font-size:13px;text-align:left}
+.lab-pool button span {flex:1;color:var(--muted)}
+.lab-pool button b {color:var(--accent)}
+#labSlice small {font-size:12px;color:var(--muted);letter-spacing:0}
+@media(max-width:1150px) {
+  .sensor-lab .wake-tiers button {display:flex}
+  .lab-body>div {margin:0}
+  .lab-body {gap:5px}
+  .lab-body .anatomy {width:31%}
+}
+@media(max-width:980px) {
+  .fitness-grid,.sensor-lab .wake-detail,.lab-advice.cross article>div {grid-template-columns:minmax(0,1fr)}
+  .sensor-lab .wake-detail>div:first-child {border:none;padding:0}
+  .sensor-lab .wake-tiers {grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+  .sensor-lab .strength .lab-plot {height:auto}
+}

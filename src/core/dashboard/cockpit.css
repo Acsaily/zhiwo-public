@@ -1,0 +1,111 @@
+:root {--orange:#ffb66e;--purple:#b39cff;--mint:#55e4be;--rose:#ff8599}
+:root[data-theme=light] {--orange:#a7550c;--purple:#704ac5;--mint:#008369;--rose:#bf385a}
+.zw-work:has(#monitorMeters,#labCompare) {padding:14px 24px 18px}
+.zw-view:has(#monitorMeters,#labCompare) .zw-heading {margin:0 0 12px}
+.zw-view:has(#monitorMeters,#labCompare) .zw-heading>div:first-child {display:flex;flex-direction:row-reverse;align-items:center;gap:14px}
+.zw-view:has(#monitorMeters,#labCompare) h1 {font-size:24px;margin:0}
+.zw-view:has(#monitorMeters,#labCompare) h2 {font-size:17px}
+.cockpit-panel {min-width:0;border:1px solid var(--line);border-radius:10px;background:linear-gradient(120deg,color-mix(in srgb,var(--raised) 20%,var(--panel)),var(--panel) 65%);box-shadow:0 4px 12px #030b1c0d,inset 0 1px 0 #ffffff06}
+.brief {display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) .97fr;min-height:100px;align-items:center;background:linear-gradient(105deg,var(--face),var(--panel));border-color:color-mix(in srgb,var(--faceLine) 55%,var(--line));color:var(--faceInk)}
+.brief>div {padding:0 9%;min-width:0}
+.brief>div+div {border-left:1px solid var(--line)}
+.brief .caption,.cockpit-head,.cockpit-head h2,.values,.muscle-view,.phone-note,.focus-progress,.skill-meter,.chart-key,.asset-split {display:flex;align-items:center;gap:10px}
+.brief .caption {color:var(--faceMeta);font-size:14px}
+.brief svg,.cockpit-head svg {color:var(--tone,var(--accent))}
+.readout {margin-top:6px;display:flex;align-items:baseline;gap:6px;color:var(--faceMeta);height:38px}
+.readout strong {font:600 35px/1.1 "Segoe UI",sans-serif;color:var(--faceInk)}
+.readout b {font:600 18px/38px var(--font-body);white-space:nowrap}
+.readout small {margin-left:auto;letter-spacing:0}
+.brief .spark {width:46%;max-width:103px;height:auto;margin-left:auto;align-self:center}
+.cockpit-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:13px 0 7px}
+.cockpit-grid>.cockpit-panel:last-child:nth-child(odd) {grid-column:1/-1}
+.cockpit-head {min-height:46px;padding:6px 19px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.cockpit-head h2 {margin-right:auto}
+.cockpit-head button,.advice-grid button {font-size:13px;padding:4px 6px;background:transparent;color:var(--accent);border-color:transparent}
+.zw-heading .zw-controls button {padding:7px 13px;color:var(--ink2);background:var(--panel);border-color:var(--line)}
+.zw-heading .zw-controls button[aria-pressed=true] {color:var(--accentInk);background:var(--accent);border-color:var(--accent);font-weight:700}
+.cockpit-grid [data-module=fitness] {--tone:var(--orange)}
+.cockpit-grid [data-module=workorder] {--tone:var(--trace)}
+.cockpit-grid [data-module=vault] {--tone:var(--purple)}
+.sleep-body,.work-body,.reserve-body {padding:12px 20px;color:var(--ink2);font-size:14px}
+.values,.chart-key {justify-content:space-between}
+.values b,.training-sum b,.focus-progress b {font-size:20px;color:var(--ink);font-weight:600}
+.values b:first-child {margin-left:4px}
+.chart-key {justify-content:center;color:var(--muted);font-size:13px;gap:20px;flex-wrap:wrap}
+.chart-key span:nth-child(2) {color:var(--accent)}
+.chart-key span:nth-child(3) {color:var(--trace)}
+.chart-key span:nth-child(4) {color:var(--purple)}
+.chart-key span:nth-child(5) {color:var(--orange)}
+.zw-view .axis-chart {display:block;width:100%;height:auto;max-height:275px;min-width:0;font:13px Consolas,var(--font-body)}
+.sleep-body .axis-chart {max-height:149px;margin:4px 0}
+.axis-chart text {fill:var(--muted);text-anchor:middle}
+.axis-chart [data-day] {cursor:crosshair}
+.muscle-view {padding:8px 18px;gap:4%;color:var(--ink2)}
+.muscle-view .anatomy {width:36%;height:165px}
+.muscle-view>div {flex:1}
+.recovery {display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin-top:12px;font-size:13px}
+.recovery span {display:flex;justify-content:space-between;gap:4px}
+.recovery em,.focus-progress em {font-style:normal;color:var(--trace)}
+.phone-note {background:var(--well);margin:0 18px 12px;padding:7px 12px;border-radius:5px;color:var(--ink2);font-size:13px}
+.phone-note b {color:var(--orange);white-space:nowrap}
+.phone-note span,.work-body button span,.skill-meter span:first-child,.monitor-trial strong {white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.focus-progress {gap:16px;margin-bottom:5px}
+.meter-track {height:7px;flex:1;border-radius:8px;background:var(--line);overflow:hidden}
+.meter-track i {display:block;height:100%;border-radius:8px}
+.work-body button {display:flex;background:none;border:0;border-top:1px solid var(--line);padding:8px 0;justify-content:flex-start;width:100%}
+.work-body button i {color:var(--trace);font:10px sans-serif}
+.work-body button small {margin-left:auto;flex:none;color:var(--accent);background:var(--tint);padding:1px 7px;border-radius:4px}
+.reserve-body {display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.reserve-body>div {min-width:0}
+.reserve-body>div+div {border-left:1px solid var(--line);padding-left:16px}
+.reserve-body h3 {font-size:14px;color:var(--ink)}
+.skill-meter {margin-top:9px;font-size:13px}
+.skill-meter>span:first-child {width:44%}
+.skill-meter b {width:35px;text-align:right}
+.asset-split {margin-top:7px;font-size:12px}
+.asset-split svg {width:48%;height:112px;max-width:126px}
+.asset-split>div {flex:1}
+.asset-split b {float:right}
+.asset-split i {font-style:normal}
+#monitorMeters .monitor-trial {border-radius:10px;min-height:70px;background:linear-gradient(112deg,var(--panel),var(--well))}
+.monitor-trial span {min-width:0}
+.monitor-trial b {border-left:1px solid var(--line);padding:8px 0 8px 22px;color:var(--accent)}
+.monitor-trial .monitor-progress {width:24%;color:var(--purple)}
+.monitor-trial progress {accent-color:var(--purple)}
+#labCompare {display:grid;grid-template-columns:minmax(0,1fr) 26%;padding:15px 20px;align-items:center;gap:20px}
+#labSlice {padding:12px 16px;background:var(--well);border-radius:7px;color:var(--ink2);font-size:14px}
+#labSlice :is(h3,div) {display:flex;justify-content:space-between;gap:10px;align-items:center}
+#labSlice h3 {font-size:16px;color:var(--ink);padding-bottom:7px}
+#labSlice div {padding:4px 0}
+#labSlice p,.advice-grid p,.zw-view .sample-hints {font-size:13px;margin-top:6px;line-height:1.55}
+#labSlice p:first-of-type {padding-top:8px;border-top:1px solid var(--line)}
+.advice-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:13px}
+.advice-grid article {display:flex;flex-direction:column;padding:13px 16px 9px}
+.advice-grid h3 {font-size:16px;color:var(--tone)}
+.advice-grid p {color:var(--ink2)}
+.advice-grid p b {color:var(--muted);margin-right:10px}
+.advice-grid p:last-of-type {color:var(--ink);margin-bottom:8px}
+.advice-grid article>div {margin-top:auto;border-top:1px solid var(--line);padding-top:6px;display:flex;justify-content:space-between}
+.advice-grid button {padding-inline:0;color:var(--tone)}
+@media(max-width:1230px) {
+  .brief .spark {width:32%}
+  .readout small {display:none}
+  .values,.recovery,.reserve-body {font-size:12px;gap:6px}
+  .recovery {grid-template-columns:1fr}
+  .muscle-view .anatomy {width:42%}
+  .values b {font-size:16px}
+  .asset-split {flex-wrap:wrap}
+}
+@media(max-width:1020px) {
+  .cockpit-grid,#labCompare {grid-template-columns:minmax(0,1fr)}
+  .brief {grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));row-gap:12px;padding-block:12px}
+  .brief>div {padding-inline:12px}
+  .recovery {grid-template-columns:1fr 1fr}
+  .cockpit-head,.values,.monitor-trial {flex-wrap:wrap}
+}
+@media(max-width:610px) {
+  .reserve-body,.recovery {grid-template-columns:1fr}
+  .reserve-body>div+div {border:0;padding:0}
+  .zw-work:has(#monitorMeters,#labCompare) {padding:10px}
+  .zw-view:has(#monitorMeters,#labCompare) .zw-heading small {display:none}
+}

@@ -1,0 +1,118 @@
+.topbar .expwrap {min-width:235px}
+.topbar .explabel {letter-spacing:.03em}
+.zw-view {overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.zw-view .zw-heading {margin:0 0 16px}
+.zw-view .zw-section {margin:18px 0 10px}
+.zw-view .zw-box {padding:18px 21px;min-width:0}
+.zw-view .zw-box h2 {font-size:17px}
+.zw-view .zw-box p {margin-top:6px}
+.monitor-grid,.monitor-meters,.lab-fields,.wake-tiers,.wake-detail,.wake-summary {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:14px
+}
+.monitor-meters {grid-template-columns:repeat(auto-fit,minmax(min(100%,222px),1fr))}
+.monitor-meters .zw-instrument {min-height:134px;padding:16px 18px;gap:10px;color:var(--accent)}
+.monitor-meters .zw-instrument:nth-child(even) {color:var(--trace)}
+.monitor-meters .zw-reading {font-size:26px}
+.monitor-meters .zw-reading small {font-size:13px;margin-left:7px}
+.monitor-meters .zw-arrow {top:10px;right:14px;font-size:16px}
+.monitor-line,.monitor-row,.lab-options,.monitor-legend {display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.monitor-line {width:100%;justify-content:space-between}
+.monitor-line>strong {flex:1;min-width:160px}
+.monitor-line h2 {margin-right:auto}
+.zw-view .monitor-spark {width:32%;height:36px}
+.zw-view .monitor-chart,.zw-view .monitor-stack,.zw-view .monitor-ring {width:100%;height:auto;display:block;margin-top:12px}
+.zw-view .monitor-stack {height:19px;border-radius:4px;background:var(--well)}
+.zw-view .monitor-ring {height:163px;margin-top:6px}
+.monitor-grid .monitor-chart {max-height:163px}
+.monitor-chart text,.monitor-ring text {fill:var(--ink2);font:12px Consolas,var(--font-body)}
+.monitor-ring .ring-value {fill:var(--ink);font:700 26px var(--font-body)}
+.monitor-legend {margin:5px 0 8px;gap:9px;font-size:12px;color:var(--ink2)}
+.monitor-legend span::before,.wake-tiers span::before {content:"";display:inline-block;background:var(--tier);width:8px;height:8px;margin-right:6px;border-radius:2px}
+.monitor-day {display:grid;grid-template-columns:44px 1fr 52px;gap:6px;align-items:center;min-height:23px}
+.monitor-day .monitor-stack {margin:0;height:11px}
+.monitor-day small:last-child {text-align:right}
+.zw-view .monitor-trial {width:100%;text-align:left;gap:18px;padding:14px 22px;margin:6px 0;justify-content:flex-start}
+.monitor-trial>svg {color:var(--trace);width:26px;height:26px}
+.monitor-trial>span {flex:1;display:grid;gap:5px}
+.monitor-trial strong,.monitor-row strong,.lab-record strong {color:var(--ink)}
+.monitor-progress {display:grid;min-width:160px;gap:6px;text-align:right;color:var(--accent)}
+.zw-view progress {width:100%;height:8px;accent-color:var(--accent)}
+.monitor-actions {margin-top:16px}
+.zw-view button.monitor-primary {background:var(--accent);color:var(--accentInk);font-weight:600}
+.monitor-row {padding:14px 0;border-bottom:1px solid var(--line);color:var(--ink2)}
+.monitor-row>:last-child {margin-left:auto}
+.monitor-row progress,.monitor-row strong {flex:1;min-width:80px}
+.monitor-row progress {margin-left:auto;max-width:48%}
+.vault-scroll {max-height:292px;overflow:auto;margin-top:10px;padding-right:8px}
+.vault-links {grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
+.vault-links button {padding:18px;font-size:15px}
+#workSelection button {margin:18px 0}
+#workSelection label {cursor:pointer}
+.zw-view input[type=checkbox] {accent-color:var(--accent);width:16px;height:16px;vertical-align:middle;cursor:pointer}
+.wake-summary {grid-template-columns:1.35fr repeat(3,1fr);align-items:center;background:linear-gradient(110deg,var(--tint),var(--panel) 55%)}
+.wake-summary b {font-size:29px;color:var(--accent)}
+.wake-summary strong {font-size:21px}
+.wake-summary>div+div {border-left:1px solid var(--line2);padding-left:24px}
+#wakeValue rect {cursor:pointer}
+#wakeValue [data-source][aria-pressed=false] {background:var(--panel);color:var(--ink2);border-color:var(--line)}
+#wakeValue [data-source][aria-pressed=true] {background:var(--accent);color:var(--accentInk)}
+.wake-tiers {grid-template-columns:repeat(5,minmax(0,1fr));margin:15px 0}
+.wake-tiers button {flex-direction:column;align-items:flex-start;padding:16px 20px;gap:4px;border-radius:9px}
+.wake-tiers button[aria-pressed=true] {border-color:var(--tier);box-shadow:inset 0 3px var(--tier);color:var(--ink)}
+.wake-tiers b {font-size:26px;color:var(--ink)}
+.wake-detail {grid-template-columns:1fr 1.8fr;margin-bottom:14px}
+.lab-import .zw-controls,.lab-record .zw-controls,.lab-form .zw-controls {margin-top:12px}
+.lab-import textarea {flex:1;min-width:180px;height:64px}
+.lab-import:has(+ #labEditor form) textarea {height:42px;white-space:pre;overflow:auto}
+.lab-form .monitor-line {gap:8px}
+.lab-form,.lab-record {margin-top:12px}
+.lab-fields {margin:14px 0}
+.lab-form small,.lab-record small,.vault-scroll small {color:var(--accent)}
+.zw-view :is(textarea,input[type=number],input[name=custom],select) {border:1px solid var(--line);border-radius:5px;padding:8px 10px;font:14px/1.6 var(--font-body)}
+.lab-form textarea {width:100%;display:block;min-height:92px;margin-top:7px;resize:vertical}
+.lab-options input[type=number] {width:76px;margin:0 8px}
+.lab-options>div {display:flex;flex:1;gap:10px;align-items:center;flex-wrap:wrap}
+.lab-options label,.lab-options span {font-size:14px;white-space:nowrap}
+.lab-options input[name=custom] {min-width:165px;flex:1}
+.lab-record p,.lab-form select {margin-bottom:10px}
+#labError {color:var(--trace);margin-top:8px}
+.hub-layout {display:grid;grid-template-columns:1.1fr 1fr 1.18fr;gap:14px;align-items:start}
+.hub-layout .zw-box {padding:17px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;font-size:14px}
+.hub-layout textarea,.hub-layout input[type=password] {display:block;width:100%;height:72px;resize:vertical}
+.hub-layout input[type=password] {height:38px;padding:8px;border:1px solid var(--line);border-radius:5px}
+.hub-layout .zw-box p {margin:0;font-size:13px;color:var(--ink2)}
+.hub-layout .zw-box small,.hub-layout article label,#hubNotice {color:var(--accent)}
+.hub-layout button {padding:7px 11px}
+.hub-layout button:disabled {opacity:.5;cursor:default}
+.hub-layout label {cursor:pointer}
+.hub-layout .monitor-line {gap:6px}
+html[data-palette] .hub-layout #zwSnapshot {margin:0;height:378px;font-size:14px;padding:11px}
+.hub-layout .hub-sources {gap:7px}
+.hub-layout #hubDays {width:auto}
+.hub-legend strong {display:block;border-left:3px solid var(--muted);padding-left:10px}
+.hub-legend strong:nth-of-type(2) {border-color:#e7a04c}
+.hub-legend strong:last-of-type {border-color:var(--accent)}
+.hub-layout .hub-legend p {margin:5px 0 16px 13px}
+#hubState,.hub-guide,#hubCards article {border-radius:6px;background:var(--well);padding:12px}
+#hubState {border-left:3px solid var(--muted)}
+#hubState[data-state=ok] {border-color:var(--accent)}
+#hubState[data-state=error],#hubState[data-state=offline] {border-color:var(--mark)}
+.hub-guide {display:grid;gap:14px;color:var(--trace)}
+#hubCards {display:grid;gap:8px;max-height:310px;overflow:auto}
+#hubCards:empty {display:none}
+#hubCards article {padding:8px 12px;font-size:13px}
+#hubCards article>strong,#hubCards article>div:not(.monitor-line) {white-space:pre-wrap}
+#hubCards article:has(:checked) {box-shadow:inset 3px 0 var(--accent)}
+#hubCards article button {font-size:12px;padding:3px 9px}
+#hubCards strong {display:block;margin-top:4px;font-size:14px}
+#hubAnswer {white-space:pre-wrap;max-height:360px;overflow:auto}
+@media(max-width:1200px){.hub-layout {grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr))}}
+.zw-manual {height:calc(100dvh - 178px);min-height:420px;display:flex;flex-direction:column;background:var(--bg)}
+.zw-manual:fullscreen,.zw-manual.expanded {position:fixed;inset:0;z-index:50;height:100dvh;padding:16px}
+.zw-manual a {color:var(--accent);padding:6px 12px;font-size:14px}
+.zw-manual iframe {flex:1;width:100%;min-height:0;border:1px solid var(--line2);border-radius:9px}
+@media(max-width:1120px){
+  .wake-summary,.wake-tiers {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wake-detail {grid-template-columns:1fr}
+  .zw-view .monitor-trial {flex-wrap:wrap}
+}

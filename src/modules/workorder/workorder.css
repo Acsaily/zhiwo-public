@@ -1,0 +1,94 @@
+.wo {font-size:14px;color:var(--ink2);overflow-wrap:anywhere}
+.wo :is(.wo-grid,.wo-workspace,.wo-kpis,.wo-tiers) {display:grid;gap:12px;min-width:0}
+.wo .wo-kpis {grid-template-columns:repeat(4,minmax(0,1fr))}
+.wo-kpis section {border-top:2px solid var(--tone);font-size:14px}
+.wo-kpis section div {display:flex;align-items:baseline;gap:6px}
+.wo-kpis b {font:600 32px/1.35 "Segoe UI",var(--font-body);color:var(--tone)}
+.wo-kpis small {margin-left:auto;max-width:62%;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.wo .wo-grid {grid-template-columns:minmax(0,38fr) minmax(0,62fr)}
+.wo .wo-grid>section {padding:13px 18px}
+.wo-grid h2,.wo-workspace h2 {font-size:16px}
+.wo-stack {display:flex;border-radius:5px;background:var(--well);height:13px;overflow:hidden;margin:14px 0}
+.wo-stack i {display:block;height:100%}
+.wo .wo-tiers {grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.wo .wo-tiers button {display:grid;grid-template-columns:1fr auto;gap:2px;text-align:left;padding:10px 12px;border-left:3px solid var(--mark);background:var(--well)}
+.wo-tiers b {font:600 20px "Segoe UI",var(--font-body);grid-row:1/3;grid-column:2}
+.wo-tiers small {font-size:11px}
+.wo-detail {text-align:right;font:13px/1.5 Consolas,var(--font-body);color:var(--ink2)}
+.wo-effort {margin-top:9px}
+.wo-effort>div:first-child,.wo-streak,.wo-card,.wo-actions,.wo-branch,.wo-line,.wo-old,.wo-filters {display:flex;gap:8px;align-items:center}
+.wo-effort small {margin-left:auto}
+.wo-effort b {min-width:42px;text-align:right;color:var(--ink)}
+.wo-effort .wo-stack {height:6px;margin:5px 0}
+.wo .wo-streak {gap:20px;flex-wrap:wrap;padding:8px 0;color:var(--ink2)}
+.wo-streak b {color:var(--trace);margin-left:3px}
+.wo-card {padding:11px 0;border-top:1px solid var(--line);justify-content:space-between}
+.wo-card strong,.wo-task strong {font-size:14px;color:var(--ink)}
+.wo-card em {font-size:12px;color:var(--orange);font-style:normal;margin-left:6px}
+.wo-card small,.wo-task small {display:block;margin-top:3px;letter-spacing:0}
+.wo .wo-card button {color:var(--accent);white-space:nowrap;font-size:13px;padding:6px 10px}
+.wo .wo-workspace {grid-template-columns:minmax(0,30fr) minmax(0,70fr)}
+.wo-workspace>section,.wo-tree,.wo-archive {padding:14px 16px}
+.wo-workspace>section,.wo-tree {display:flex;flex-direction:column;height:clamp(440px,calc(100vh - 280px),830px)}
+.wo-workspace .lab-head {margin-bottom:11px}
+.wo :is(.wo-actions,.wo-workspace,.wo-old,.wo-dialog) button {font-size:13px;gap:6px;padding:6px 10px}
+#woStatus {color:var(--muted);max-width:260px}
+#woStatus[data-state=ok] {color:var(--trace)}
+#woStatus[data-state=busy] {color:var(--accent)}
+#woStatus[data-state=error],.wo-symbol[aria-label=逾期] {color:var(--orange)}
+.wo-pill {display:inline-flex;align-items:center;gap:6px;border-radius:20px;border:1px solid color-mix(in srgb,var(--mark,var(--accent)) 45%,var(--line));padding:3px 9px;font-size:12px;color:var(--ink2);width:fit-content}
+.wo-dot {width:8px;height:8px;border-radius:50%;flex:none}
+.wo-tree .wo-groups,.wo-list,.wo-results {overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.wo-group {padding:4px 0;border-top:1px solid var(--line)}
+.wo-dir {display:grid;grid-template-columns:26px minmax(0,1fr)}
+.wo-children {display:grid;grid-template-rows:1fr}
+.wo-children[inert] {grid-template-rows:0fr}
+.wo-children>div {overflow:hidden}
+@media (prefers-reduced-motion:no-preference) {.wo-children {transition:grid-template-rows .18s ease}}
+.wo-batch .lab-head {flex-wrap:wrap;gap:6px}
+.wo-batch .lab-head h2 {min-width:0;overflow-wrap:anywhere}
+.wo .wo-tree button {width:100%;background:transparent;border-color:transparent;min-height:38px;text-align:left;justify-content:flex-start;white-space:normal}
+.wo .wo-tree button span {min-width:0;flex:1;overflow-wrap:anywhere}
+.wo .wo-tree .wo-branch {font-size:14px;font-weight:600;color:var(--ink)}
+.wo .wo-tree .wo-line {padding-left:26px}
+.wo .wo-tree small {font-size:12px;font-weight:400;color:var(--muted);white-space:nowrap}
+.wo .wo-tree button:hover,.wo .wo-filters button:hover {background:var(--well)}
+.wo :is(.wo-tree,.wo-filters) button[aria-pressed=true] {background:color-mix(in srgb,var(--accent) 10%,var(--panel));color:var(--accent);border-color:color-mix(in srgb,var(--accent) 48%,var(--line))}
+.wo-mini,.wo-mini i {display:block;height:3px;border-radius:4px}
+.wo-mini {background:var(--line);margin-top:5px}
+.wo-metrics {display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.3fr);gap:8px}
+.wo-metrics section {background:var(--well);border-radius:9px;padding:13px;font-size:13px}
+.wo-metrics b {display:block;font:600 28px/1.5 "Segoe UI";color:var(--accent)}
+.wo-metrics small {display:flex;flex-wrap:wrap;gap:8px;color:var(--muted);font-size:12px}
+.wo-metrics .wo-dot {display:inline-block}
+.wo-metrics .wo-stack {background:var(--line)}
+.wo-filters {flex-wrap:wrap;margin:18px 0 12px}
+.wo-filters select {margin-left:auto}
+.wo :is(input,select) {width:auto;min-width:0;max-width:100%;padding:7px 9px;border:1px solid var(--line2);border-radius:5px;background:var(--well);color:var(--ink);font:13px/1.4 var(--font-body);color-scheme:inherit}
+.wo :is(input,select):focus {outline:1px solid var(--accent)}
+.wo [hidden] {display:none}
+.wo-task,.wo-columns {display:grid;grid-template-columns:22px minmax(0,1fr) 105px 134px 45px;align-items:center;gap:8px;padding:13px 7px;border-bottom:1px solid var(--line);font-size:13px}
+.wo-columns {color:var(--muted);font-size:12px;background:var(--well);border-radius:6px}
+.wo-symbol,.wo-task>b:last-child {font-size:16px;color:var(--accent)}
+.wo-task.is-done strong {text-decoration:line-through;color:var(--muted)}
+.wo-archive {margin-top:12px}
+.wo-archive summary {cursor:pointer}
+.wo-archive input {margin:12px 0}
+.wo-results {max-height:330px}
+.wo-old {padding:7px 0;border-top:1px solid var(--line)}
+.wo-old span {flex:1}
+.wo-dialog {margin:auto;padding:22px;width:390px;color:var(--ink);border-color:var(--line2)}
+.wo-dialog::backdrop {background:#040e21aa}
+.wo-dialog .wo-actions {justify-content:flex-end;margin-top:16px}
+.wo-dialog output {color:var(--accent)}
+@media(max-width:1250px) {
+  .wo-task,.wo-columns {grid-template-columns:18px minmax(0,1fr) 86px 100px 40px;gap:6px}
+  .wo .wo-workspace {grid-template-columns:290px minmax(0,1fr)}
+  .wo .wo-grid {grid-template-columns:minmax(0,42fr) minmax(0,58fr)}
+}
+@media(max-width:1080px) {
+  .wo .wo-grid,.wo .wo-workspace {grid-template-columns:minmax(0,1fr)}
+  .wo .wo-kpis {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wo-tree {height:auto;max-height:440px}
+  .wo-actions {flex-wrap:wrap}
+}
